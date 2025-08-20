@@ -83,7 +83,7 @@
                                             <span t-esc="line['lot_id']"/>
                                         </td>
                                         <td style="text-align: center; font-size: 11px;">
-                                            <span t-esc="line['expiration_date'].strftime('%d/%m/%Y') if line['expiration_date'] else ''"/>
+                                            <span t-esc="line['expiration_date'].strftime('%d/%m/%Y') if line['expiration_date'] and hasattr(line['expiration_date'], 'strftime') else ''"/>
                                         </td>
                                     </tr>
                                 </t>

@@ -12,7 +12,7 @@
         - No Batch (lot_id)
         - Expired date
     """,
-    'version': '18.0.1.0.0',
+    'version': '18.0.1.0.1',
     'category': 'Inventory/Inventory',
     'author': 'Wahyu Bahri',
     'website': '',

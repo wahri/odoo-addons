@@ -91,9 +91,9 @@ class StockCardReportWizard(models.TransientModel):
                 'description': line.move_id.name or '',
                 'qty_in': qty_in,
                 'qty_out': qty_out,
-                'qty_final': getattr(line, 'stock_on_hand_after_move', 0),
+                'qty_final': getattr(line, 'stock_on_hand_after_move', 0) if hasattr(line, 'stock_on_hand_after_move') else 0,
                 'lot_id': line.lot_id.name if line.lot_id else '',
-                'expiration_date': line.expiration_date if hasattr(line, 'expiration_date') and line.expiration_date else '',
+                'expiration_date': getattr(line, 'expiration_date', None) or getattr(line.lot_id, 'expiration_date', None) if line.lot_id else None,
             })
         
         return report_data
