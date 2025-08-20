@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Stock Card Report Action -->
+    <record id="action_stock_card_report" model="ir.actions.report">
+        <field name="name">Stock Card Report</field>
+        <field name="model">stock.card.report.wizard</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">stock_card_report.stock_card_report_template</field>
+        <field name="report_file">stock_card_report.stock_card_report_template</field>
+        <field name="binding_model_id" ref="model_stock_card_report_wizard"/>
+        <field name="paperformat_id" ref="base.paperformat_a4"/>
+    </record>
+</odoo>

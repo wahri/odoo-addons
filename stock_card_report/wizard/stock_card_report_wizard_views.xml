@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Stock Card Report Wizard Form View -->
+    <record id="view_stock_card_report_wizard_form" model="ir.ui.view">
+        <field name="name">stock.card.report.wizard.form</field>
+        <field name="model">stock.card.report.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Stock Card Report">
+                <group>
+                    <group>
+                        <field name="product_id" options="{'no_create': True}"/>
+                        <field name="location_id" options="{'no_create': True}"/>
+                    </group>
+                    <group>
+                        <field name="date_from"/>
+                        <field name="date_to"/>
+                    </group>
+                </group>
+                <footer>
+                    <button name="action_print_report" 
+                            string="Print Report" 
+                            type="object" 
+                            class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- Stock Card Report Wizard Action -->
+    <record id="action_stock_card_report_wizard" model="ir.actions.act_window">
+        <field name="name">Stock Card Report</field>
+        <field name="res_model">stock.card.report.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="view_id" ref="view_stock_card_report_wizard_form"/>
+    </record>
+
+    <!-- Menu Item -->
+    <menuitem id="menu_stock_card_report"
+              name="Stock Card Report"
+              parent="stock.menu_warehouse_report"
+              action="action_stock_card_report_wizard"
+              sequence="50"/>
+</odoo>

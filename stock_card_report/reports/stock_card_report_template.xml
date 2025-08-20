@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="stock_card_report_template">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <!-- Header -->
+                        <div class="text-center mb-4">
+                            <h3 style="margin: 0; font-weight: bold;">PT. KELUARGA SUKSES MULIA</h3>
+                            <h2 style="margin: 10px 0; color: #d63384; font-weight: bold;">Kartu Stok Persediaan</h2>
+                            <p style="margin: 0;">
+                                Dari <span t-esc="doc.date_from"/> s/d <span t-esc="doc.date_to"/>
+                            </p>
+                        </div>
+
+                        <!-- Product Information -->
+                        <div class="row mb-3">
+                            <div class="col-8">
+                                <table class="table table-borderless" style="margin-bottom: 0;">
+                                    <tr>
+                                        <td style="width: 120px; font-weight: bold;">Kode Barang :</td>
+                                        <td><span t-esc="doc.product_id.barcode or doc.product_id.default_code or '-'"/></td>
+                                    </tr>
+                                    <tr>
+                                        <td style="font-weight: bold;">Nama Barang :</td>
+                                        <td><span t-esc="doc.product_id.name"/></td>
+                                    </tr>
+                                </table>
+                            </div>
+                            <div class="col-4 text-right">
+                                <small>
+                                    Barang: <span t-esc="doc.product_id.barcode or doc.product_id.default_code or '-'"/>
+                                </small>
+                            </div>
+                        </div>
+
+                        <!-- Table Header -->
+                        <table class="table table-bordered" style="margin-bottom: 0;">
+                            <thead style="background-color: #f8f9fa;">
+                                <tr>
+                                    <th style="text-align: center; vertical-align: middle; width: 80px;">Tanggal</th>
+                                    <th style="text-align: center; vertical-align: middle; width: 100px;">Tipe Transaksi</th>
+                                    <th style="text-align: center; vertical-align: middle; width: 80px;">Nomor #</th>
+                                    <th style="text-align: center; vertical-align: middle; width: 150px;">Deskripsi</th>
+                                    <th style="text-align: center; vertical-align: middle; width: 60px;">QTY MASUK</th>
+                                    <th style="text-align: center; vertical-align: middle; width: 60px;">QTY KELUAR</th>
+                                    <th style="text-align: center; vertical-align: middle; width: 60px;">QTY AKHIR</th>
+                                    <th style="text-align: center; vertical-align: middle; width: 80px;">No. Batch</th>
+                                    <th style="text-align: center; vertical-align: middle; width: 100px;">Expired Gudang</th>
+                                </tr>
+                            </thead>
+                        </table>
+
+                        <!-- Table Body -->
+                        <t t-set="report_data" t-value="doc._get_report_data()"/>
+                        <table class="table table-bordered" style="margin-top: 0;">
+                            <tbody>
+                                <t t-foreach="report_data" t-as="line">
+                                    <tr>
+                                        <td style="text-align: center; font-size: 11px;">
+                                            <span t-esc="line['date'].strftime('%d %b %Y') if line['date'] else ''"/>
+                                        </td>
+                                        <td style="text-align: center; font-size: 11px;">
+                                            <span t-esc="line['reference']"/>
+                                        </td>
+                                        <td style="text-align: center; font-size: 11px;">
+                                            <span t-esc="line['reference']"/>
+                                        </td>
+                                        <td style="font-size: 11px;">
+                                            <span t-esc="line['description']"/>
+                                        </td>
+                                        <td style="text-align: center; font-size: 11px;">
+                                            <span t-esc="'{:,.0f}'.format(line['qty_in']) if line['qty_in'] > 0 else ''"/>
+                                        </td>
+                                        <td style="text-align: center; font-size: 11px;">
+                                            <span t-esc="'{:,.0f}'.format(line['qty_out']) if line['qty_out'] > 0 else ''"/>
+                                        </td>
+                                        <td style="text-align: center; font-size: 11px;">
+                                            <span t-esc="'{:,.0f}'.format(line['qty_final'])"/>
+                                        </td>
+                                        <td style="text-align: center; font-size: 11px;">
+                                            <span t-esc="line['lot_id']"/>
+                                        </td>
+                                        <td style="text-align: center; font-size: 11px;">
+                                            <span t-esc="line['expiration_date'].strftime('%d/%m/%Y') if line['expiration_date'] else ''"/>
+                                        </td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>
