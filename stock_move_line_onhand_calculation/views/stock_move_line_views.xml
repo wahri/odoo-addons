@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Inherit tree view to add stock on hand after move field -->
+    <record id="view_move_line_tree_inherit" model="ir.ui.view">
+        <field name="name">stock.move.line.list.inherit</field>
+        <field name="model">stock.move.line</field>
+        <field name="inherit_id" ref="stock.view_move_line_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='quantity']" position="after">
+                <field name="stock_on_hand_after_move" 
+                       string="QTY Akhir" 
+                       optional="hide"
+                       widget="float"
+                       decoration-info="stock_on_hand_after_move > 0"
+                       decoration-warning="stock_on_hand_after_move == 0"
+                       decoration-danger="stock_on_hand_after_move &lt; 0"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Inherit detailed tree view to add stock on hand after move field -->
+    <record id="view_move_line_tree_detailed_inherit" model="ir.ui.view">
+        <field name="name">stock.move.line.list.detailed.inherit</field>
+        <field name="model">stock.move.line</field>
+        <field name="inherit_id" ref="stock.view_move_line_tree_detailed"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='quantity']" position="after">
+                <field name="stock_on_hand_after_move" 
+                       string="QTY Akhir" 
+                       optional="hide"
+                       widget="float"
+                       decoration-info="stock_on_hand_after_move > 0"
+                       decoration-warning="stock_on_hand_after_move == 0"
+                       decoration-danger="stock_on_hand_after_move &lt; 0"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Inherit form view to add stock on hand after move field -->
+    <record id="view_move_line_form_inherit" model="ir.ui.view">
+        <field name="name">stock.move.line.form.inherit</field>
+        <field name="model">stock.move.line</field>
+        <field name="inherit_id" ref="stock.view_move_line_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='quantity']" position="after">
+                <field name="stock_on_hand_after_move" 
+                       string="Stock On Hand After Move"
+                       readonly="1"
+                       widget="float"
+                       help="Calculated stock on hand quantity at destination location after this move is processed"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Note: Computed fields cannot be used in search filters, so we remove the search functionality -->
+    <!-- The field is still available for viewing in tree and form views -->
+
+    <!-- Create a specific view for stock analysis with the new field prominent -->
+    <record id="view_move_line_stock_analysis_tree" model="ir.ui.view">
+        <field name="name">stock.move.line.stock.analysis.tree</field>
+        <field name="model">stock.move.line</field>
+        <field name="priority">20</field>
+        <field name="arch" type="xml">
+            <list string="Stock Move Analysis" create="0" default_order="date desc" action="action_open_reference" type="object">
+                <field name="date"/>
+                <field name="reference" string="Reference"/>
+                <field name="product_id"/>
+                <field name="location_id"/>
+                <field name="location_dest_id"/>
+                <field name="quantity" string="Move Qty"/>
+                <field name="product_uom_id" string="UoM" groups="uom.group_uom"/>
+                <field name="stock_on_hand_after_move" 
+                       string="QTY Akhir"
+                       widget="float"
+                       decoration-info="stock_on_hand_after_move > 0"
+                       decoration-warning="stock_on_hand_after_move == 0"
+                       decoration-danger="stock_on_hand_after_move &lt; 0"/>
+                <field name="state" widget='badge'
+                       decoration-danger="state=='cancel'"
+                       decoration-info="state== 'assigned'"
+                       decoration-muted="state == 'draft'"
+                       decoration-success="state == 'done'"
+                       decoration-warning="state not in ('draft','cancel','done','assigned')"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Action for stock analysis view -->
+    <record id="action_stock_move_line_analysis" model="ir.actions.act_window">
+        <field name="name">Stock Move Analysis</field>
+        <field name="res_model">stock.move.line</field>
+        <field name="view_mode">tree,form</field>
+        <field name="view_id" ref="view_move_line_stock_analysis_tree"/>
+        <field name="context">{}</field>
+        <field name="domain">[]</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No stock moves found!
+            </p>
+            <p>
+                This view shows stock move lines with calculated stock on hand after each move.
+                Use this to analyze stock levels and plan inventory management.
+            </p>
+        </field>
+    </record>
+
+    <!-- Menu item for stock analysis -->
+    <menuitem id="menu_stock_move_line_analysis"
+              name="Stock Move Analysis"
+              parent="stock.menu_stock_warehouse_mgmt"
+              action="action_stock_move_line_analysis"
+              sequence="50"/>
+
+</odoo>
