@@ -17,9 +17,9 @@
                     </group>
                 </group>
                 <footer>
-                    <button name="action_print_report" 
-                            string="Print Report" 
-                            type="object" 
+                    <button name="action_print_report"
+                            string="Print Report"
+                            type="object"
                             class="btn-primary"/>
                     <button string="Cancel" class="btn-secondary" special="cancel"/>
                 </footer>

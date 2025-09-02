@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="stock_card_report_simple">
+        <t t-call="web.html_container">
+            <div class="page">
+                <h1>Stock Card Report - Simple Test</h1>
+                
+                <h2>Basic Info</h2>
+                <p>This is a simple test template to verify the report is working.</p>
+                
+                <h3>Variables Available:</h3>
+                <ul>
+                    <li>docs: <span t-esc="docs"/></li>
+                    <li>product: <span t-esc="product"/></li>
+                    <li>date_from: <span t-esc="date_from"/></li>
+                    <li>date_to: <span t-esc="date_to"/></li>
+                    <li>location: <span t-esc="location"/></li>
+                    <li>report_data: <span t-esc="report_data"/></li>
+                </ul>
+                
+                <t t-if="product">
+                    <h3>Product Details:</h3>
+                    <p>Name: <span t-esc="product.name"/></p>
+                    <p>Barcode: <span t-esc="product.barcode"/></p>
+                    <p>Default Code: <span t-esc="product.default_code"/></p>
+                </t>
+                
+                <t t-if="report_data">
+                    <h3>Report Data (<span t-esc="len(report_data)"/> records):</h3>
+                    <table border="1" style="width: 100%; border-collapse: collapse;">
+                        <tr>
+                            <th>Date</th>
+                            <th>Reference</th>
+                            <th>Description</th>
+                            <th>Qty In</th>
+                            <th>Qty Out</th>
+                            <th>Qty Final</th>
+                            <th>Lot</th>
+                            <th>Expiry</th>
+                        </tr>
+                        <t t-foreach="report_data" t-as="line">
+                            <tr>
+                                <td><span t-esc="line.get('date', '')"/></td>
+                                <td><span t-esc="line.get('reference', '')"/></td>
+                                <td><span t-esc="line.get('description', '')"/></td>
+                                <td><span t-esc="line.get('qty_in', 0)"/></td>
+                                <td><span t-esc="line.get('qty_out', 0)"/></td>
+                                <td><span t-esc="line.get('qty_final', 0)"/></td>
+                                <td><span t-esc="line.get('lot_id', '')"/></td>
+                                <td><span t-esc="line.get('expiration_date', '')"/></td>
+                            </tr>
+                        </t>
+                    </table>
+                </t>
+                
+                <t t-if="not report_data">
+                    <h3>No Data Found</h3>
+                    <p>No stock move lines found for the selected criteria.</p>
+                </t>
+            </div>
+        </t>
+    </template>
+</odoo>

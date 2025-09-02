@@ -24,12 +24,59 @@ Module untuk membuat laporan Kartu Stok Persediaan dengan format khusus yang men
 2. Update App List di Odoo
 3. Install module "Stock Card Report"
 
+### Install wkhtmltopdf untuk PDF Report
+
+**Windows:**
+1. **Download**: https://wkhtmltopdf.org/downloads.html
+2. **Install**: `wkhtmltox-0.12.6-1.msvc2015-win64.exe`
+3. **Path**: Install ke `C:\Program Files\wkhtmltopdf\`
+4. **Verify**: Buka CMD, ketik `wkhtmltopdf --version`
+5. **Restart**: Restart Odoo service
+
+**Linux (Ubuntu/Debian):**
+```bash
+sudo apt-get update
+sudo apt-get install wkhtmltopdf
+```
+
+**Linux (CentOS/RHEL):**
+```bash
+sudo yum install wkhtmltopdf
+# atau
+sudo dnf install wkhtmltopdf
+```
+
+**Troubleshooting:**
+- Jika error "wkhtmltopdf not found", pastikan PATH sudah benar
+- Restart Odoo setelah install
+- Check log Odoo untuk error details
+
+### Test Data
+- Module tidak include demo data untuk menghindari konflik
+- Test dengan produk yang sudah ada di sistem Anda
+- Pastikan produk memiliki stock move lines untuk periode yang dipilih
+
 ## Usage
 1. Buka menu: **Inventory > Reporting > Stock Card Report**
 2. Pilih produk yang ingin dilaporkan
 3. Set tanggal dari dan sampai
 4. Pilih lokasi (opsional)
 5. Klik "Print Report"
+
+### Mengubah Output Format
+**Untuk PDF (jika wkhtmltopdf sudah terinstall):**
+- Report sudah diset ke PDF secara default
+
+**Untuk HTML (jika wkhtmltopdf belum terinstall):**
+1. Buka Settings > Technical > Reports > Stock Card Report
+2. Ubah "Report Type" dari `qweb-pdf` ke `qweb-html`
+3. Save
+
+**Atau edit file `reports/stock_card_report.xml`:**
+```xml
+<field name="report_type">qweb-html</field>  <!-- untuk HTML -->
+<field name="report_type">qweb-pdf</field>   <!-- untuk PDF -->
+```
 
 ## Report Format
 Laporan akan menampilkan:

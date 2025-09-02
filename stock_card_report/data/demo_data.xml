@@ -1,23 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
     <data noupdate="1">
-        <!-- Demo Product -->
-        <record id="demo_product_paracetamol" model="product.product">
-            <field name="name">GENERIK PARACETAMOL DROPS IFARS 15ML (B)</field>
-            <field name="barcode">2210120002</field>
-            <field name="default_code">2210120002</field>
-            <field name="type">product</field>
-            <field name="categ_id" ref="product.product_category_all"/>
-            <field name="uom_id" ref="uom.product_uom_unit"/>
-            <field name="uom_po_id" ref="uom.product_uom_unit"/>
-            <field name="tracking">lot</field>
-        </record>
-
-        <!-- Demo Lot -->
-        <record id="demo_lot_40428" model="stock.lot">
-            <field name="name">40428</field>
-            <field name="product_id" ref="demo_product_paracetamol"/>
-            <field name="expiration_date">2026-08-07</field>
-        </record>
+        <!-- Demo data removed to avoid upgrade conflicts -->
+        <!-- Users can test with existing products in their system -->
     </data>
 </odoo>

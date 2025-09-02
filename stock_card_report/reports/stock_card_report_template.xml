@@ -5,97 +5,138 @@
             <t t-foreach="docs" t-as="doc">
                 <t t-call="web.external_layout">
                     <div class="page">
-                        <!-- Header -->
+                        <!-- Custom Header for Stock Card -->
                         <div class="text-center mb-4">
-                            <h3 style="margin: 0; font-weight: bold;">PT. KELUARGA SUKSES MULIA</h3>
-                            <h2 style="margin: 10px 0; color: #d63384; font-weight: bold;">Kartu Stok Persediaan</h2>
-                            <p style="margin: 0;">
-                                Dari <span t-esc="date_from"/> s/d <span t-esc="date_to"/>
+                            <h2 style="color: #d63384; font-weight: bold; margin: 20px 0;">
+                                Kartu Stok Persediaan
+                            </h2>
+                            <p class="mb-0">
+                                Dari <strong><span t-esc="date_from"/></strong> s/d <strong><span t-esc="date_to"/></strong>
                             </p>
                         </div>
 
-                        <!-- Product Information -->
-                        <div class="row mb-3">
-                            <div class="col-8">
-                                <table class="table table-borderless" style="margin-bottom: 0;">
-                                    <tr>
-                                        <td style="width: 120px; font-weight: bold;">Kode Barang :</td>
-                                        <td><span t-esc="product.barcode or product.default_code or '-'"/></td>
-                                    </tr>
-                                    <tr>
-                                        <td style="font-weight: bold;">Nama Barang :</td>
-                                        <td><span t-esc="product.name"/></td>
-                                    </tr>
+                        <!-- Product Information Card -->
+                        <div class="card mb-4">
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-8">
+                                        <table class="table table-borderless mb-0">
+                                            <tr>
+                                                <td style="width: 120px;"><strong>Kode Barang:</strong></td>
+                                                <td><span t-esc="product.barcode or product.default_code or '-'"/></td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Nama Barang:</strong></td>
+                                                <td><span t-esc="product.name"/></td>
+                                            </tr>
+                                            <tr t-if="location">
+                                                <td><strong>Lokasi:</strong></td>
+                                                <td><span t-esc="location.complete_name"/></td>
+                                            </tr>
+                                        </table>
+                                    </div>
+                                    <div class="col-4 text-right">
+                                        <small class="text-muted">
+                                            Barang: <span t-esc="product.barcode or product.default_code or '-'"/>
+                                        </small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Data Table -->
+                        <t t-if="report_data">
+                            <div class="table-responsive">
+                                <table class="table table-bordered table-sm">
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th class="text-center" style="width: 10%;">Tanggal</th>
+                                            <th class="text-center" style="width: 12%;">Tipe Transaksi</th>
+                                            <th class="text-center" style="width: 12%;">Nomor #</th>
+                                            <th class="text-center" style="width: 20%;">Deskripsi</th>
+                                            <th class="text-center" style="width: 8%;">QTY MASUK</th>
+                                            <th class="text-center" style="width: 8%;">QTY KELUAR</th>
+                                            <th class="text-center" style="width: 8%;">QTY AKHIR</th>
+                                            <th class="text-center" style="width: 10%;">No. Batch</th>
+                                            <th class="text-center" style="width: 12%;">Expired Gudang</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <t t-foreach="report_data" t-as="line">
+                                            <tr>
+                                                <td class="text-center small">
+                                                    <span t-esc="line.get('date', '')"/>
+                                                </td>
+                                                <td class="text-center small">
+                                                    <span t-esc="line.get('reference', '')"/>
+                                                </td>
+                                                <td class="text-center small">
+                                                    <span t-esc="line.get('reference', '')"/>
+                                                </td>
+                                                <td class="small">
+                                                    <span t-esc="line.get('description', '')"/>
+                                                </td>
+                                                <td class="text-center small">
+                                                    <span t-esc="line.get('qty_in', 0)"/>
+                                                </td>
+                                                <td class="text-center small">
+                                                    <span t-esc="line.get('qty_out', 0)"/>
+                                                </td>
+                                                <td class="text-center small">
+                                                    <span t-esc="line.get('qty_final', 0)"/>
+                                                </td>
+                                                <td class="text-center small">
+                                                    <span t-esc="line.get('lot_id', '')"/>
+                                                </td>
+                                                <td class="text-center small">
+                                                    <span t-esc="line.get('expiration_date', '')"/>
+                                                </td>
+                                            </tr>
+                                        </t>
+                                    </tbody>
                                 </table>
                             </div>
-                            <div class="col-4 text-right">
-                                <small>
-                                    Barang: <span t-esc="product.barcode or product.default_code or '-'"/>
-                                </small>
+                        </t>
+
+                        <!-- No Data Message -->
+                        <t t-if="not report_data">
+                            <div class="alert alert-info text-center" role="alert">
+                                <h4 class="alert-heading">Tidak Ada Data</h4>
+                                <p class="mb-0">Tidak ditemukan transaksi stock untuk kriteria yang dipilih.</p>
+                                <hr/>
+                                <p class="mb-0">
+                                    <small>
+                                        Produk: <strong><span t-esc="product.name"/></strong><br />
+                                        Periode: <strong><span t-esc="date_from"/> s/d <span t-esc="date_to"/></strong>
+                                        <span t-if="location"><br />Lokasi: <strong><span t-esc="location.complete_name"/></strong></span>
+                                    </small>
+                                </p>
                             </div>
-                        </div>
+                        </t>
 
-                        <!-- Table Header -->
-                        <table class="table table-bordered" style="margin-bottom: 0;">
-                            <thead style="background-color: #f8f9fa;">
-                                <tr>
-                                    <th style="text-align: center; vertical-align: middle; width: 80px;">Tanggal</th>
-                                    <th style="text-align: center; vertical-align: middle; width: 100px;">Tipe Transaksi</th>
-                                    <th style="text-align: center; vertical-align: middle; width: 80px;">Nomor #</th>
-                                    <th style="text-align: center; vertical-align: middle; width: 150px;">Deskripsi</th>
-                                    <th style="text-align: center; vertical-align: middle; width: 60px;">QTY MASUK</th>
-                                    <th style="text-align: center; vertical-align: middle; width: 60px;">QTY KELUAR</th>
-                                    <th style="text-align: center; vertical-align: middle; width: 60px;">QTY AKHIR</th>
-                                    <th style="text-align: center; vertical-align: middle; width: 80px;">No. Batch</th>
-                                    <th style="text-align: center; vertical-align: middle; width: 100px;">Expired Gudang</th>
-                                </tr>
-                            </thead>
-                        </table>
-
-                        <!-- Debug Info -->
-                        <div t-if="not report_data" style="text-align: center; padding: 20px;">
-                            <p>No data found for the selected criteria.</p>
-                            <p>Product: <span t-esc="product.name"/></p>
-                            <p>Date Range: <span t-esc="date_from"/> to <span t-esc="date_to"/></p>
-                            <p>Location: <span t-esc="location.name if location else 'All Locations'"/></p>
-                        </div>
-
-                        <!-- Table Body -->
-                        <table class="table table-bordered" style="margin-top: 0;" t-if="report_data">
-                            <tbody>
-                                <t t-foreach="report_data" t-as="line">
-                                    <tr>
-                                        <td style="text-align: center; font-size: 11px;">
-                                            <span t-esc="line['date'].strftime('%d %b %Y') if line['date'] else ''"/>
-                                        </td>
-                                        <td style="text-align: center; font-size: 11px;">
-                                            <span t-esc="line['reference']"/>
-                                        </td>
-                                        <td style="text-align: center; font-size: 11px;">
-                                            <span t-esc="line['reference']"/>
-                                        </td>
-                                        <td style="font-size: 11px;">
-                                            <span t-esc="line['description']"/>
-                                        </td>
-                                        <td style="text-align: center; font-size: 11px;">
-                                            <span t-esc="'{:,.0f}'.format(line['qty_in']) if line['qty_in'] > 0 else ''"/>
-                                        </td>
-                                        <td style="text-align: center; font-size: 11px;">
-                                            <span t-esc="'{:,.0f}'.format(line['qty_out']) if line['qty_out'] > 0 else ''"/>
-                                        </td>
-                                        <td style="text-align: center; font-size: 11px;">
-                                            <span t-esc="'{:,.0f}'.format(line['qty_final'])"/>
-                                        </td>
-                                        <td style="text-align: center; font-size: 11px;">
-                                            <span t-esc="line['lot_id']"/>
-                                        </td>
-                                        <td style="text-align: center; font-size: 11px;">
-                                            <span t-esc="line['expiration_date'].strftime('%d/%m/%Y') if line['expiration_date'] and hasattr(line['expiration_date'], 'strftime') else ''"/>
-                                        </td>
-                                    </tr>
-                                </t>
-                            </tbody>
-                        </table>
+                        <!-- Summary Footer -->
+                        <t t-if="report_data">
+                            <div class="row mt-4">
+                                <div class="col-12">
+                                    <div class="card">
+                                        <div class="card-body">
+                                            <div class="row">
+                                                <div class="col-6">
+                                                    <small class="text-muted">
+                                                        Total Transaksi: <strong><span t-esc="len(report_data)"/></strong>
+                                                    </small>
+                                                </div>
+                                                <div class="col-6 text-right">
+                                                    <small class="text-muted">
+                                                        Dicetak pada: <strong><span t-esc="datetime.datetime.now().strftime('%d/%m/%Y %H:%M')"/></strong>
+                                                    </small>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </t>
                     </div>
                 </t>
             </t>
